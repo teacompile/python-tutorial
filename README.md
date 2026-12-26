@@ -1,4 +1,4 @@
-# 🐍 Python in 3D
+#  Python
 
 A free, interactive course that teaches Python from **absolute beginner to intermediate** —
 by letting you **run real Python in the browser** and **see the core ideas as interactive 3D models**.
@@ -8,7 +8,7 @@ Perfect for **GitHub Pages**.
 
 ![badge](https://img.shields.io/badge/Python-3-blue) ![badge](https://img.shields.io/badge/no%20setup-100%25-brightgreen)
 
-## ✨ What's inside
+##  What's inside
 
 - **17 lessons** across 6 sections: Getting Started → Core Basics → Collections → Control Flow → Functions & Beyond → Capstone.
 - **Real Python** in every lesson via [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly). Edit, run, break, fix.
@@ -18,7 +18,7 @@ Perfect for **GitHub Pages**.
 
 Both Pyodide and Three.js load from a CDN, so the only files you host are tiny.
 
-## 🚀 Host it on GitHub Pages (2 minutes)
+##  Host it on GitHub Pages (2 minutes)
 
 1. Create a new repository on GitHub (e.g. `python-in-3d`).
 2. Push these files to it:
@@ -38,7 +38,7 @@ Both Pyodide and Three.js load from a CDN, so the only files you host are tiny.
 
 That's it. (The included `.nojekyll` file tells GitHub Pages to serve everything as-is.)
 
-## 🧪 Run it locally
+##  Run it locally
 
 The site uses ES modules, so open it through a tiny web server (not `file://`):
 
@@ -48,7 +48,7 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## 🗂 Project structure
+##  Project structure
 
 ```
 python/
@@ -63,7 +63,7 @@ python/
     └── three-viz.js    # the 3D scenes (one per concept)
 ```
 
-## ✏️ Add or edit lessons
+##  Add or edit lessons
 
 All content is data. Open [`js/lessons.js`](js/lessons.js) and add an object to the `LESSONS`
 array:
@@ -85,7 +85,7 @@ array:
 To add a **new 3D scene**, add a builder to the `BUILDERS` map in
 [`js/three-viz.js`](js/three-viz.js) and reference its key from a lesson's `viz`.
 
-## 📚 Credits & where to go next
+##  Credits & where to go next
 
 The curriculum distills the approach of the best free Python resources — *Python for Everybody*,
 *Automate the Boring Stuff*, *Think Python*, the official Python Tutorial, Real Python, and Exercism.

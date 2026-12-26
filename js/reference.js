@@ -145,6 +145,7 @@ print(a)         # [1, 2, 3, 4]  -- a changed too!</pre>
         <li>This is why a mutable default argument (<code class="inline">def f(x=[])</code>) is a trap - the same list is reused every call.</li>
       </ul>
       <p><span class="facet why">Why it matters</span>Objects, types, and <i>dunder</i> methods are the foundation the whole language stands on - classes (<a href="#classes">lesson</a>), operator overloading (<a href="#mas-dunder">lesson</a>), and iteration all flow from it.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> the shared-reference trap is a genuine production bug - a mutable default argument or a shared config dict quietly accumulates state across web requests in Flask and Django apps. Knowing the difference between pointing at an object and copying it is what prevents it.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-glossary-lang">Core terms</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-iteration">Iteration - the engine</a></div>`
   },
   {
@@ -167,6 +168,7 @@ print(next(it))        # 20</pre>
         <li>Many built-ins are <b>lazy</b> - <code class="inline">range</code>, <code class="inline">map</code>, <code class="inline">zip</code>, <code class="inline">enumerate</code> compute items only as asked, so they're cheap on memory.</li>
       </ul>
       <p><span class="facet when">When &amp; why</span>Understanding this is the key that unlocks the next section: <b>comprehensions</b> are iteration condensed into an expression, and <b>generators</b> are how you build your own lazy iterables. Everything downstream is a variation on this one theme.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> streaming a multi-gigabyte log or CSV one line at a time (<code class="inline">for row in csv.reader(f)</code>), paging through a database cursor, and feeding batches to a machine-learning model all lean on iteration - so the entire dataset never has to sit in memory at once.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-objects">Objects</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-comprehensions">Comprehensions &amp; generators</a></div>`
   },
 
@@ -198,6 +200,7 @@ def count_up(n):
       </ul>
       <p><span class="facet when">When</span>Reach for a comprehension to <i>transform or filter</i> a collection; reach for a generator when the data is huge, infinite, or streamed. <span class="facet why">Why</span>Both replace loop-and-append boilerplate with one clear line - the hallmark of Pythonic code.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> a list comprehension is <code class="inline">.map()</code> + <code class="inline">.filter()</code> fused; a generator is a lazy iterator / <code class="inline">function*</code>.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> nearly every data pipeline and web view uses them - cleaning rows (<code class="inline">[clean(r) for r in rows if r.valid]</code>), building a lookup dict from a query, and shaping database results into the JSON an API returns. A generator is what lets you <code class="inline">sum()</code> a billion numbers without building the list.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-iteration">Iteration</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-args-lambda">Flexible arguments &amp; lambdas</a> &nbsp;·&nbsp; <b>Practice:</b> <a href="#adv-generators">Generators lesson</a></div>`
   },
   {
@@ -220,6 +223,7 @@ print(*nums)                 # same as print(3, 1, 2)</pre>
       <pre>people.sort(key=lambda p: p.age)</pre>
       <p><span class="facet when">When</span>Use <code class="inline">*args</code>/<code class="inline">**kwargs</code> for wrappers and flexible APIs (you'll see them again in <a href="#ref-decorators">decorators</a>); use a lambda for a throwaway key or callback. <span class="facet why">Why</span>They let one function serve many shapes of call without overloads.</p>
       <div class="callout warn"><span class="callout-ico"></span><div>Never use a mutable default like <code class="inline">def f(items=[])</code> - see <a href="#ref-objects">why</a>. Use <code class="inline">items=None</code> and set it inside.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> <code class="inline">sorted(data, key=lambda x: x.date)</code> orders anything by any field; <code class="inline">*args, **kwargs</code> is how every decorator, logging wrapper, and framework hook forwards a call it doesn't own; and <code class="inline">df.apply(lambda row: ...)</code> drives transforms across a whole pandas table.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-comprehensions">Comprehensions</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-decorators">Decorators</a> &nbsp;·&nbsp; <b>Practice:</b> <a href="#adv-args">*args lesson</a></div>`
   },
   {
@@ -250,6 +254,7 @@ def work(): ...</pre>
       </ul>
       <p><span class="facet when">When</span>When many functions need the <i>same</i> wrapper - timing, caching, auth checks, logging, retries. <span class="facet why">Why</span>They move cross-cutting concerns out of each function and into one reusable place.</p>
       <div class="callout"><span class="callout-ico"></span><div>Always wrap with <code class="inline">@wraps(fn)</code>, or the function loses its name and docstring and tooling breaks.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> you meet them the moment you touch a framework - <code class="inline">@app.get("/users")</code> on FastAPI and Flask routes, <code class="inline">@login_required</code> for auth, <code class="inline">@lru_cache</code> for caching, <code class="inline">@pytest.fixture</code> in tests, and <code class="inline">@retry</code> wrappers around flaky network calls.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-args-lambda">Flexible arguments</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-context">Context managers</a> &nbsp;·&nbsp; <b>Practice:</b> <a href="#mas-decorators">Decorators lesson</a></div>`
   },
   {
@@ -274,6 +279,7 @@ def timer(label):
     finally:
         print(label, time.perf_counter() - start)</pre>
       <p><span class="facet when">When</span>For anything you <i>open, lock, or acquire</i>: files, database transactions, network sessions, locks, temp directories. <span class="facet why">Why</span>It's <code class="inline">try/finally</code> made declarative and impossible to forget - the cleanup lives with the setup.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> every file read (<code class="inline">with open(...)</code>), database transaction (<code class="inline">with conn.begin()</code>), network session, threading lock, and temp directory is wrapped in one - so the handle is released and the transaction committed or rolled back even if the code inside raises.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-decorators">Decorators</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-dataclasses">Dataclasses &amp; records</a> &nbsp;·&nbsp; <b>Practice:</b> <a href="#mas-context">Context managers lesson</a></div>`
   },
   {
@@ -299,6 +305,7 @@ print(u)                 # User(name='Ada', age=36, roles=[])</pre>
         <li><b>Relatives:</b> <code class="inline">NamedTuple</code> (immutable record), <code class="inline">TypedDict</code> (shape of a dict), and <b>Pydantic</b> models that <i>validate</i> data at runtime - the backbone of FastAPI.</li>
       </ul>
       <p><span class="facet when">When</span>Any time you'd reach for a struct, record, or plain "bag of fields". <span class="facet why">Why</span>Less boilerplate means fewer bugs, and the types double as documentation - which sets up <a href="#ref-typing">type hints</a>.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> config objects, API request/response shapes, and event records are dataclasses; their validating cousins - <b>Pydantic</b> models - define the request bodies of nearly every FastAPI service and turn incoming JSON into typed, checked objects.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-context">Context managers</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-pattern">Pattern matching</a></div>`
   },
   {
@@ -325,6 +332,7 @@ print(describe((0, 5)))   # on the y-axis at 5</pre>
         <li><b>Characteristics:</b> matches tuples, lists, dicts, and class patterns; binds names as it matches; <code class="inline">_</code> is the catch-all.</li>
       </ul>
       <p><span class="facet when">When</span>Handling data that comes in several distinct shapes - parsed commands, JSON variants, AST nodes, events. <span class="facet why">Why</span>It replaces long <code class="inline">if/elif</code> ladders with something flatter and safer. <span class="facet">Future</span>Added only in 3.10 and growing in use - worth knowing now.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> a queue consumer that handles several message or webhook shapes, a command parser, and a tool that walks a syntax tree (an AST) all use <code class="inline">match</code>/<code class="inline">case</code> to branch on the structure of the data instead of a long tangle of <code class="inline">if/elif</code>.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-dataclasses">Dataclasses</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-typing">Type hints</a></div>`
   },
   {
@@ -345,6 +353,7 @@ x: int | None = None          # either an int or None (3.10+ syntax)</pre>
       </ul>
       <p><span class="facet when">When</span>On any code more than one person (or one month) will touch. <span class="facet why">Why</span>They turn whole classes of "wrong type" bugs into red squiggles in your editor. <span class="facet">Future</span>Typed Python is increasingly the professional default - many teams now require it in CI.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> this is Python's TypeScript - but hints layered on a dynamic language and checked by a tool, with no build step.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> large teams at Dropbox and Instagram added hints to tame millions of lines of code; FastAPI reads them to validate requests and auto-generate its API docs; and every day they power your editor's autocomplete and the <code class="inline">mypy</code> check running in CI.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-pattern">Pattern matching</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-async">async / await</a></div>`
   },
   {
@@ -368,6 +377,7 @@ async def main():
 asyncio.run(main())</pre>
       <p><span class="facet when">When</span>I/O-bound workloads with lots of waiting: web servers, API clients, scrapers, chat. <span class="facet why">Why</span>It serves thousands of slow connections on one thread. <b>Not</b> for CPU-bound work - the <a href="#ref-glossary-eco">GIL</a> means use <code class="inline">multiprocessing</code> there.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> nearly identical to Node - <code class="inline">await</code>, and <code class="inline">asyncio.gather</code> ≈ <code class="inline">Promise.all</code>. The difference: in Python async is opt-in.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> FastAPI and aiohttp web servers, Discord bots (<code class="inline">discord.py</code>), scrapers hitting hundreds of URLs at once, and async database drivers all use it to serve thousands of waiting connections on a single thread.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-typing">Type hints</a> &nbsp;·&nbsp; <b>Next stop →</b> <a href="#ref-venv">Shipping Real Software</a></div>`
   },
 
@@ -389,6 +399,7 @@ deactivate</pre>
       <p><span class="facet when">When</span>Every project, from day one. <span class="facet why">Why</span>Without it, every install is global and projects silently break each other.</p>
       <div class="callout tip"><span class="callout-ico"></span><div>Modern tools - <b>uv</b>, Poetry, Hatch - manage the venv for you. <code class="inline">uv</code> is fast and increasingly the default, but it's a venv underneath.</div></div>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> the per-project isolation <code class="inline">node_modules</code> gives you automatically - just explicit. Add <code class="inline">.venv/</code> to <code class="inline">.gitignore</code>.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> every serious project and CI pipeline builds a fresh environment per project, so one app's <code class="inline">numpy 1.x</code> never breaks another's <code class="inline">numpy 2.x</code>; a Docker image does the very same isolation one layer up.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-async">async</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-pip">pip &amp; dependencies</a></div>`
   },
   {
@@ -405,6 +416,7 @@ pip install -r requirements.txt    # reinstall that exact set</pre>
       <p><span class="facet when">When</span>Applications should <b>pin exact versions</b>; libraries can use loose ranges. <span class="facet why">Why</span>So a deploy six months from now installs the same thing you tested.</p>
       <div class="callout warn"><span class="callout-ico"></span><div>The classic "works on my machine" bug is version drift. Commit your pinned requirements or lockfile and install from it everywhere.</div></div>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> pip ≈ npm, PyPI ≈ the npm registry, <code class="inline">requirements.txt</code> ≈ <code class="inline">package.json</code> deps; <code class="inline">uv</code>/Poetry add a real lockfile.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> <code class="inline">pip install requests numpy django</code> is how you pull in the ecosystem, and a committed <code class="inline">requirements.txt</code> (or a <code class="inline">uv</code>/Poetry lockfile) is what lets a teammate - or the deploy server six months later - rebuild the exact same set of versions you tested.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-venv">Virtual environments</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-structure">Project layout</a></div>`
   },
   {
@@ -433,6 +445,7 @@ dependencies = ["requests>=2.31"]
 line-length = 100</pre>
       <p><span class="facet when">When</span>The moment a script grows past one file. <span class="facet why">Why</span>A predictable layout lets tools, imports, and teammates find everything. The <code class="inline">src/</code> layout prevents tests importing the wrong copy of your code.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> <code class="inline">pyproject.toml</code> ≈ <code class="inline">package.json</code>; <code class="inline">__init__.py</code> makes a folder importable like a barrel/index.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> open any package on PyPI or GitHub - Django, Requests, FastAPI - and you'll find this same <code class="inline">pyproject.toml</code> + <code class="inline">src/</code> + <code class="inline">tests/</code> shape; it's what makes a project installable and keeps its imports predictable as it grows.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-pip">pip</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-files">Files &amp; paths</a></div>`
   },
   {
@@ -456,6 +469,7 @@ for csv in data_dir.glob("*.csv"):     # every .csv in the folder
         <li><b>Characteristics:</b> <code class="inline">/</code> joins paths (<code class="inline">Path("data") / "x.csv"</code>); <code class="inline">.exists()</code>, <code class="inline">.name</code>, <code class="inline">.suffix</code>, <code class="inline">.glob()</code> are built in and cross-platform.</li>
       </ul>
       <p><span class="facet when">When</span>Any time you touch the disk. <span class="facet why">Why</span><code class="inline">pathlib</code> replaces error-prone string joining and works the same on Windows, macOS, and Linux. For structured data, pair it with the <code class="inline">json</code> or <code class="inline">csv</code> modules.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> batch-renaming files, loading every CSV in a folder for a report, reading a config, or gathering a machine-learning training set are all <code class="inline">Path(...).glob(...)</code> loops - and the same code runs unchanged on Windows, macOS, and Linux.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-structure">Project layout</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-testing">Testing with pytest</a></div>`
   },
   {
@@ -479,6 +493,7 @@ pytest -k add       # only tests matching "add"
 pytest --cov=myapp  # with coverage</pre>
       <p><span class="facet when">When</span>From the first function worth trusting. <span class="facet why">Why</span>Tests are what let you refactor, upgrade dependencies, and ship on a Friday without fear - they're the safety net under everything else in this section.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> pytest ≈ Jest/Vitest; <code class="inline">@pytest.fixture</code> ≈ a smarter <code class="inline">beforeEach</code>; <code class="inline">parametrize</code> ≈ <code class="inline">test.each</code>.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> nearly every professional Python repo runs <code class="inline">pytest</code> in CI on each pull request; it's the safety net that lets a team upgrade dependencies, refactor, and ship on a Friday without breaking their users.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-files">Files &amp; paths</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-quality">Linting &amp; formatting</a></div>`
   },
   {
@@ -495,6 +510,7 @@ pytest --cov=myapp  # with coverage</pre>
       </ul>
       <p><span class="facet when">When</span>Wire them into a <b>pre-commit hook</b> and <b>CI</b> so style drift and type errors can't reach the main branch. <span class="facet why">Why</span>Automated quality means code reviews argue about design, never whitespace.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> Ruff ≈ ESLint + Prettier in one fast binary; mypy ≈ <code class="inline">tsc --noEmit</code>. PEP 8 is the style these enforce.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> teams wire Ruff/Black and mypy into a pre-commit hook and GitHub Actions so unformatted or mistyped code can't reach <code class="inline">main</code> - which is why an open-source pull request gets auto-checked before a human even looks at it.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-testing">Testing</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-logging">Logging</a></div>`
   },
   {
@@ -515,6 +531,7 @@ log.error("payment failed", exc_info=True)   # include the traceback</pre>
       <p>Levels, quietest to loudest: <code class="inline">DEBUG · INFO · WARNING · ERROR · CRITICAL</code>. Set the threshold once; everything below it is dropped.</p>
       <p><span class="facet when">When</span>Any code that runs unattended. <span class="facet why">Why</span>When something breaks at 3am, logs are the only story you get.</p>
       <div class="callout warn"><span class="callout-ico"></span><div>Never log secrets or personal data - logs are shipped elsewhere and kept a long time.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> every running backend logs through this module and then ships the lines to Datadog, CloudWatch, or an ELK stack - when a service misbehaves at 3am, those logs are the only record of what actually happened.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-quality">Linting</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-config">Config &amp; secrets</a></div>`
   },
   {
@@ -533,6 +550,7 @@ DATABASE_URL=postgres://localhost/myapp
 SECRET_KEY=dev-only</pre>
       <p><span class="facet when">When</span>The moment a value is secret or environment-specific. <span class="facet why">Why</span>A leaked secret in git history is leaked forever. Commit a <code class="inline">.env.example</code> with keys but dummy values, and <code class="inline">.gitignore</code> the real <code class="inline">.env</code>.</p>
       <div class="callout"><span class="callout-ico">⇄</span><div><b>For JS devs:</b> same as <code class="inline">process.env</code> + <code class="inline">dotenv</code>. In production the platform or a secrets manager injects these.</div></div>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> twelve-factor apps read the database URL and API keys from environment variables; in production a platform like Heroku, Kubernetes, or AWS Secrets Manager injects them, so the exact same image runs in staging and prod with no code change.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-logging">Logging</a> &nbsp;·&nbsp; <b>Next →</b> <a href="#ref-errors-prod">Robust error handling</a></div>`
   },
   {
@@ -554,6 +572,7 @@ finally:
     cleanup()                     # always runs</pre>
       <p>Define your own for your domain: <code class="inline">class PaymentError(Exception): ...</code>, then <code class="inline">raise PaymentError("insufficient funds")</code>.</p>
       <p><span class="facet when">When</span>At every boundary where things can fail - network, disk, user input. <span class="facet why">Why</span>Narrow catching plus a top-level handler that <a href="#ref-logging">logs</a> means failures are visible and recoverable, not silent.</p>
+      <div class="callout real"><span class="callout-ico"></span><div><b>In the real world:</b> retrying a timed-out API call, rolling back a failed payment, and reporting an exception to Sentry while showing the user a friendly message - production code lives or dies on catching the right error at each boundary instead of swallowing them all.</div></div>
       <div class="ref-path"><b>← Back:</b> <a href="#ref-config">Config</a> &nbsp;·&nbsp; <b>Last stop →</b> <a href="#ref-glossary-eco">The Bigger Picture</a></div>`
   },
 
