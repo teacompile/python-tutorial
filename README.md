@@ -1,97 +1,98 @@
-#  Python
+# Python in 3D
 
-A free, interactive course that teaches Python from **absolute beginner to intermediate** —
-by letting you **run real Python in the browser** and **see the core ideas as interactive 3D models**.
+A free, interactive course that teaches Python from **absolute beginner to intermediate** — by letting you **run real Python in your browser** and **watch your code execute line by line**, with every variable and value shown as it happens.
 
-Built as a plain static site (HTML + CSS + vanilla JS). No build step, no backend.
-Perfect for **GitHub Pages**.
+**▶ Live:** https://teacompile.github.io/python-tutorial/
 
-![badge](https://img.shields.io/badge/Python-3-blue) ![badge](https://img.shields.io/badge/no%20setup-100%25-brightgreen)
+![Python 3](https://img.shields.io/badge/Python-3-blue) ![No setup](https://img.shields.io/badge/no%20setup-100%25-brightgreen) ![Runs in browser](https://img.shields.io/badge/runs%20in-your%20browser-orange)
 
-##  What's inside
+No installs, no accounts, no setup. Open the site and start writing Python.
 
-- **17 lessons** across 6 sections: Getting Started → Core Basics → Collections → Control Flow → Functions & Beyond → Capstone.
-- **Real Python** in every lesson via [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly). Edit, run, break, fix.
-- **Interactive 3D visualizations** via [Three.js](https://threejs.org): variables as labelled boxes, lists as indexed cubes, dictionaries as key→value links, loops with a stepping pointer, functions as machines, classes as blueprints, and more. Drag to rotate, scroll to zoom.
-- **Progress tracking** saved in your browser (`localStorage`).
-- Responsive, dark, keyboard-friendly (`Ctrl/Cmd + Enter` runs code).
+---
 
-Both Pyodide and Three.js load from a CDN, so the only files you host are tiny.
+## What's inside
 
-##  Host it on GitHub Pages (2 minutes)
+- **27 lessons** across **8 sections**, from your first `print()` to decorators, generators, and context managers.
+- **Real Python**, everywhere — powered by [Pyodide](https://pyodide.org) (CPython compiled to WebAssembly). Edit it, run it, break it, fix it.
+- **A step-by-step execution trace** — press run and watch your program advance one line at a time, with a live **Memory** panel showing each variable, and the output building up beside it.
+- **Predict mode** — guess each value *before* it's revealed, so you're thinking, not just reading.
+- **Graded coding challenges** (20 of them) with **Socratic hints** that nudge you toward the answer instead of handing it over.
+- **Applied end-of-section reviews** — questions that ask what it *takes* to answer, not just recall.
+- **Concept-clearing practicals** — miss a quiz and you solve a small hands-on task that locks the idea in before you move on.
+- **A reference "Python Journey"** — 23 connected pages that go from the plain-English words to shipping real software, each with a *"In the real world"* note on where the idea actually shows up.
+- **Two things to play with:** **Python Quest** (write real Python to move an explorer across a grid) and the **Creative Canvas** (turtle-style drawing you can animate and share by link).
+- **Light progress layer** — XP, levels, badges, and a daily streak, all saved in your browser (`localStorage`). Nothing leaves your machine.
+- **For people coming from JavaScript** — a toggle shows side-by-side JS comparisons.
+- **Dark / light themes** and keyboard-friendly (`Ctrl` / `Cmd` + `Enter` runs code).
 
-1. Create a new repository on GitHub (e.g. `python-in-3d`).
-2. Push these files to it:
-   ```bash
-   cd python            # this folder
-   git init
-   git add .
-   git commit -m "Python in 3D — interactive course"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/python-in-3d.git
-   git push -u origin main
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: `Deploy from a branch`**,
-   pick **`main`** / **`/ (root)`**, Save.
-4. Wait ~1 minute. Your site is live at
-   `https://<your-username>.github.io/python-in-3d/`
+## The curriculum
 
-That's it. (The included `.nojekyll` file tells GitHub Pages to serve everything as-is.)
+| # | Section | You'll learn |
+|---|---------|--------------|
+| 1 | **Getting Started** | Output and `print()` |
+| 2 | **Core Basics** | Variables, data types, strings, numbers, booleans |
+| 3 | **Collections** | Lists, tuples & sets, dictionaries |
+| 4 | **Control Flow** | `if` / `elif` / `else`, loops |
+| 5 | **Functions & Beyond** | Functions, comprehensions, errors, classes & objects |
+| 6 | **Capstone** | A small project that ties it together |
+| 7 | **Intermediate → Advanced** | Comprehensions in depth, `map`/`filter`/`sorted`/`lambda`, `*args`/`**kwargs`, generators, exceptions done right |
+| 8 | **Advanced → Master** | Closures, decorators, context managers, and more |
 
-##  Run it locally
+Each lesson unlocks the next once you complete it, so the path stays in order.
 
-The site uses ES modules, so open it through a tiny web server (not `file://`):
+## Wonderful ways to keep learning Python
 
-```bash
-cd python
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
+The course gives you a solid spine; these are the resources worth reading alongside it and after it.
 
-##  Project structure
+**Start here — free, beginner-friendly**
+- [The Official Python Tutorial](https://docs.python.org/3/tutorial/) — the canonical first read, straight from the source.
+- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) — Al Sweigart. Practical, project-driven, free to read online.
+- [Python for Everybody](https://www.py4e.com/) — Dr. Charles Severance's gentle, hugely popular course (free book + videos).
+- [Think Python, 2e](https://greenteapress.com/wp/think-python-2e/) — Allen B. Downey. A clear computer-science-flavored intro, free online.
+- [A Byte of Python](https://python.swaroopch.com/) — Swaroop C. H. Short, friendly, free.
 
-```
-python/
-├── index.html          # app shell
-├── .nojekyll           # let GitHub Pages serve js/ untouched
-├── css/
-│   └── styles.css
-└── js/
-    ├── app.js          # UI, routing, playground wiring, progress
-    ├── lessons.js      # ← all course content lives here (easy to edit!)
-    ├── python.js       # Pyodide loader + stdout/stderr capture
-    └── three-viz.js    # the 3D scenes (one per concept)
-```
+**Go deeper — intermediate to advanced**
+- [Real Python](https://realpython.com/) — a huge library of well-edited tutorials on nearly every topic.
+- [Fluent Python, 2e](https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/) — Luciano Ramalho. The book that turns "I know Python" into "I understand Python."
+- [The Hitchhiker's Guide to Python](https://docs.python-guide.org/) — opinionated best practices for writing and shipping real code.
+- [Python Module of the Week (PyMOTW-3)](https://pymotw.com/3/) — a guided tour of the standard library, one module at a time.
 
-##  Add or edit lessons
+**Practice until it's muscle memory**
+- [Exercism — Python track](https://exercism.org/tracks/python) — bite-size exercises with real mentor feedback, free.
+- [Advent of Code](https://adventofcode.com/) — a yearly set of delightful puzzles; great for building fluency.
+- [Codewars](https://www.codewars.com/) · [Project Euler](https://projecteuler.net/) — kata and math-flavored challenges.
 
-All content is data. Open [`js/lessons.js`](js/lessons.js) and add an object to the `LESSONS`
-array:
+**Keep nearby — reference & style**
+- [Python documentation](https://docs.python.org/3/) — the standard library reference you'll return to forever.
+- [PEP 8](https://peps.python.org/pep-0008/) — the style guide every Python team follows.
+- [The Zen of Python (PEP 20)](https://peps.python.org/pep-0020/) — the philosophy, in 19 lines (`import this`).
+
+**Watch**
+- [Corey Schafer](https://www.youtube.com/@coreyms) — superb, clear tutorials for every level.
+- [mCoding](https://www.youtube.com/@mCoding) · [ArjanCodes](https://www.youtube.com/@ArjanCodes) — sharp takes on writing idiomatic, well-designed Python.
+
+## Built with
+
+Open-source shoulders: **[Pyodide](https://pyodide.org)** (CPython → WebAssembly) and **[CPython](https://www.python.org/)** itself. The whole app is a plain static site — HTML, CSS, and vanilla JavaScript ES modules — with **no build step and no backend**. Pyodide loads from a CDN, so the files it hosts are tiny.
+
+## Make it your own
+
+All the course content is **data**, so adding or editing lessons is just editing an array — open [`js/lessons.js`](js/lessons.js) and add an object to `LESSONS`:
 
 ```js
 {
-  id: "my-topic",            // unique, used in the URL (#my-topic)
-  section: "Core Basics",    // grouping in the sidebar
-  nav: "My topic",           // sidebar label
-  title: "My topic — a headline",
+  id: "my-topic",          // unique, used in the URL hash (#my-topic)
+  section: "Core Basics",  // grouping in the sidebar
+  nav: "My topic",         // sidebar label
+  title: "My topic",
   sub: "One-line summary.",
-  viz: "list",               // hero|variable|datatypes|list|dict|loop|conditional|function|class
   body: `<p>Explanation HTML…</p>`,
   code: `print("starter code")`,
-  task: `What the learner should try.`
+  task: `What the learner should try.`,
 }
 ```
 
-To add a **new 3D scene**, add a builder to the `BUILDERS` map in
-[`js/three-viz.js`](js/three-viz.js) and reference its key from a lesson's `viz`.
-
-##  Credits & where to go next
-
-The curriculum distills the approach of the best free Python resources — *Python for Everybody*,
-*Automate the Boring Stuff*, *Think Python*, the official Python Tutorial, Real Python, and Exercism.
-Links to all of them appear in the final lesson.
-
-Runs on open-source shoulders: **Pyodide**, **Three.js**, **CPython**.
+Challenges, quizzes, reviews, the reference pages, and the games each live in their own data file under [`js/`](js/) — change the content without touching the engine.
 
 ---
 
