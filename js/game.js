@@ -71,47 +71,6 @@ export function markChallengePassed(id) {
   return true;
 }
 
-/* ---------- chances (hearts): attempts that renew over time ----------
-   A failed challenge submission costs one chance. When they run out you
-   wait for them to refill - time renews them, never XP. */
-const CHANCE_KEY = "py3d:chances";
-export const CHANCES_MAX = 5;
-export const CHANCE_REFILL_MS = 5 * 60 * 1000; // one chance every 5 minutes
-
-function readChances() {
-  let o;
-  try { o = JSON.parse(localStorage.getItem(CHANCE_KEY)); } catch {}
-  if (!o || typeof o.n !== "number" || typeof o.ts !== "number") o = { n: CHANCES_MAX, ts: Date.now() };
-  return o;
-}
-function writeChances(o) { try { localStorage.setItem(CHANCE_KEY, JSON.stringify(o)); } catch {} }
-
-/** Current chances after applying any time-based refills. { n, max, nextMs }. */
-export function getChances() {
-  const o = readChances();
-  if (o.n >= CHANCES_MAX) return { n: CHANCES_MAX, max: CHANCES_MAX, nextMs: 0 };
-  const elapsed = Date.now() - o.ts;
-  const gained = Math.floor(elapsed / CHANCE_REFILL_MS);
-  if (gained > 0) {
-    o.n = Math.min(CHANCES_MAX, o.n + gained);
-    o.ts = o.n >= CHANCES_MAX ? Date.now() : o.ts + gained * CHANCE_REFILL_MS;
-    writeChances(o);
-  }
-  const nextMs = o.n >= CHANCES_MAX ? 0 : CHANCE_REFILL_MS - (Date.now() - o.ts);
-  return { n: o.n, max: CHANCES_MAX, nextMs: Math.max(0, nextMs) };
-}
-
-/** Spend one chance (on a failed attempt). Returns the new state. */
-export function spendChance() {
-  getChances();            // apply refills + normalise first
-  const o = readChances();
-  const wasFull = o.n >= CHANCES_MAX;
-  o.n = Math.max(0, o.n - 1);
-  if (wasFull) o.ts = Date.now();   // start the refill clock now that we dropped below full
-  writeChances(o);
-  return getChances();
-}
-
 /* ---------- quiz state: "passed" or "locked" (must do the practical) ----------
    Persisted so that failing the quiz can't be undone by revisiting the lesson -
    the only way out of "locked" is to solve the concept-clearing practical. */

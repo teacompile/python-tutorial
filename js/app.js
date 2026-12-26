@@ -16,9 +16,8 @@ import {
   levelInfo, addXP, claimLessonReward, evaluateBadges, getEarnedBadges, BADGES,
   isChallengePassed, markChallengePassed, getPassedChallenges,
   getPredicts, addPredict, touchStreak, getStreak,
-  getChances, spendChance, CHANCES_MAX,
   getQuizState, setQuizState,
-} from "./game.js?v=4";
+} from "./game.js?v=8";
 
 // Strip marketing / tracking params (utm_*, gclid, fbclid, ...) from the URL on
 // load so they don't linger in the address bar, bookmarks, or shared links. The
@@ -42,40 +41,6 @@ const content = document.getElementById("content");
 const progressPill = document.getElementById("progressPill");
 const levelChip = document.getElementById("levelChip");
 const toastWrap = document.getElementById("toastWrap");
-const chancesChip = document.getElementById("chancesChip");
-
-/* ---------- chances (hearts) UI ---------- */
-function heartStr(n, max) { return "\u2665".repeat(n) + "\u2661".repeat(Math.max(0, max - n)); }
-function fmtMMSS(ms) {
-  const s = Math.max(0, Math.ceil(ms / 1000));
-  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-}
-function updateChances() {
-  const c = getChances();
-  if (chancesChip) {
-    chancesChip.innerHTML =
-      `<span class="ch-hearts">${heartStr(c.n, c.max)}</span>` +
-      (c.n < c.max ? `<span class="ch-timer">${fmtMMSS(c.nextMs)}</span>` : "");
-    chancesChip.title = c.n < c.max
-      ? `${c.n} of ${c.max} chances - next in ${fmtMMSS(c.nextMs)}`
-      : `${c.max} of ${c.max} chances`;
-  }
-  // in-page challenge indicator + submit lock
-  const chBox = document.getElementById("chChances");
-  if (chBox) {
-    chBox.innerHTML =
-      `<span class="ch-hearts">${heartStr(c.n, c.max)}</span>` +
-      (c.n < c.max ? `<span class="ch-timer">renews in ${fmtMMSS(c.nextMs)}</span>` : "");
-  }
-  const submit = document.getElementById("chSubmit");
-  if (submit && submit.dataset.busy !== "1") {
-    const out = c.n <= 0;
-    submit.disabled = out;
-    submit.classList.toggle("locked", out);
-    submit.textContent = out ? "Out of chances" : "Submit \u25B8";
-  }
-}
-
 /* Render the pass/fail of a concept-clearing practical. */
 function renderPracticeResults(res, resultsEl) {
   if (res.setupError) {
@@ -221,7 +186,6 @@ function challengeBlock(lesson) {
       <div class="ch-head">
         <span class="ch-badge">Challenge</span>
         <span class="ch-xp">+${ch.xp} XP</span>
-        <span class="ch-chances" id="chChances" title="Chances left"></span>
         ${cleared ? `<span class="ch-done">✓ Cleared</span>` : ""}
       </div>
       <div class="ch-prompt">${ch.prompt}</div>
@@ -565,8 +529,6 @@ function renderLesson(id) {
         else hintBtn.textContent = `Hint (${shown}/${hints.length})`;
       });
     }
-
-    updateChances(); // reflect current chances + lock state on the submit button
   }
 
   // Completing a lesson is gated on answering its quiz correctly (or, if the
@@ -805,14 +767,6 @@ async function runCode(editor, consoleEl, opts = {}) {
 
 /* ---------- grading a coding challenge ---------- */
 async function submitChallenge(lesson, ch, editor, resultsEl, btn) {
-  // already cleared? let them keep tinkering without spending chances
-  const alreadyCleared = isChallengePassed(lesson.id);
-  if (!alreadyCleared && getChances().n <= 0) {
-    resultsEl.hidden = false;
-    resultsEl.innerHTML = `<div class="ch-fail"><b>Out of chances.</b> They refill over time - take a break, read the hints, and come back.</div>`;
-    updateChances();
-    return;
-  }
   btn.dataset.busy = "1";
   btn.disabled = true;
   btn.textContent = "Checking…";
@@ -822,15 +776,11 @@ async function submitChallenge(lesson, ch, editor, resultsEl, btn) {
     await initPython();
     const res = await gradeRun(editor.value, ch.tests);
     renderChallengeResults(lesson, ch, res, resultsEl);
-    if (!res.passed && !alreadyCleared) {
-      spendChance();   // a wrong attempt costs one chance
-    }
   } catch (e) {
     resultsEl.innerHTML = `<div class="ch-fail">Could not run: ${escHtml(String(e.message || e))}</div>`;
   } finally {
     btn.dataset.busy = "";
     btn.textContent = "Submit \u25B8";
-    updateChances();   // refresh hearts + re-lock the button if now empty
   }
 }
 
@@ -1906,8 +1856,6 @@ window.addEventListener("hashchange", route);
 buildSidebar();
 updateProgress();
 updateLevelChip();
-updateChances();
-setInterval(updateChances, 1000); // live hearts + refill countdown
 syncJsToggle();
 
 // daily streak + badge catch-up (for progress made before this layer existed)

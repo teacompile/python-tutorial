@@ -898,21 +898,8 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
 .map-review.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, var(--border)); }
 
 /* ============================================================
-   CHANCES (hearts) + HINTS - replace the old "show solution"
+   CHALLENGE HINTS - replace the old "show solution"
    ============================================================ */
-/* topbar chances chip */
-.chances-chip {
-  display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700;
-  background: var(--panel); border: 1px solid var(--border); padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-}
-.chances-chip .ch-hearts { color: var(--red); letter-spacing: 1px; font-size: 12px; }
-.chances-chip .ch-timer { color: var(--text-mute); font-size: 11px; font-family: var(--mono); }
-
-/* chances inside the challenge header */
-.ch-chances { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; }
-.ch-chances .ch-hearts { color: var(--red); letter-spacing: 1.5px; }
-.ch-chances .ch-timer { color: var(--text-mute); font-family: var(--mono); font-size: 11px; }
-
 /* submit button locked state */
 .btn.run.locked { opacity: .55; cursor: not-allowed; filter: grayscale(.4); }
 
